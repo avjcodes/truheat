@@ -151,6 +151,19 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
 .jobs__count{margin-top:clamp(14px,2.4vh,28px);font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--steel)}
 .jobs__count b{font-weight:500;color:var(--ink)}
 
+/* cooling towers, chillers and water */
+.more{padding:var(--sec) var(--gut);background:var(--hull-2);border-top:1px solid var(--line)}
+.more__head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px clamp(28px,5vw,96px);align-items:end;margin-bottom:clamp(32px,4.4vw,64px)}
+.more__head p{max-width:42em;color:#CBD4DB;font-size:18px}
+.more__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,96px)}
+.more__col h3{padding-bottom:16px;border-bottom:2px solid var(--signal);font:600 clamp(20px,1.8vw,26px)/1.2 var(--body);letter-spacing:-.012em}
+.more__col li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.more__col b{font-weight:600;font-size:17px}
+.more__col span{color:var(--mist);font-size:16px;line-height:1.5}
+.more__link{margin-top:clamp(24px,3vw,40px)}
+.more__link a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-weight:600;text-underline-offset:5px}
+.more__link a:hover{color:var(--signal)}
+
 /* industries */
 .say{padding:var(--sec) var(--gut);background:var(--hull)}
 .say__text{max-width:23em;font:500 clamp(26px,3.7vw,58px)/1.16 var(--body);letter-spacing:-.022em}
@@ -250,6 +263,8 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
   .hero__facts li:nth-child(3){padding-left:0;border-left:0}
   .hero__facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
   .creds{grid-template-columns:minmax(0,1fr)}
+  .more__head,.more__grid{grid-template-columns:minmax(0,1fr)}
+  .more__col + .more__col{margin-top:40px}
   .creds__head{flex-direction:row;align-items:center;justify-content:space-between}
 }
 @media (max-width:900px){
@@ -305,6 +320,7 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
   .hero__facts li:nth-child(3){padding-left:0}
   .dial__num{font-size:15.2vw}
   .creds__list > div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .more__col li{grid-template-columns:minmax(0,1fr);gap:4px}
   .faq__grid{grid-template-columns:minmax(0,1fr)}
   .contact__offices,.form__row{grid-template-columns:minmax(0,1fr)}
   .foot__seal{flex-basis:auto}
