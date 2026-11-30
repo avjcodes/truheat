@@ -159,6 +159,9 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
 .say__foot{margin-top:clamp(24px,3vw,44px);font-size:19px;color:var(--mist)}
 
 /* licenses and registrations, on his boiler's enamel */
+.creds__head{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.sba{width:140px;height:auto;border-radius:2px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.foot__sba{width:64px;height:auto;border-radius:2px}
 .creds{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,5vw,96px);padding:var(--sec) var(--gut);background:var(--enamel)}
 .creds__list > div{display:grid;grid-template-columns:minmax(104px,.24fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:clamp(16px,1.8vw,24px) 0;border-top:1px solid var(--enamel-line)}
 .creds__list > div:last-child{border-bottom:1px solid var(--enamel-line)}
@@ -231,7 +234,8 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
 .foot__row{display:flex;align-items:center;gap:12px 40px;flex-wrap:wrap}
 .foot__row a:not(.mark){display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
 .foot__row a:not(.mark):hover{color:var(--signal)}
-.foot__seal{display:block;margin-right:auto}
+.foot__seal{display:block}
+.foot__sba{margin-right:auto}
 .foot__seal img{width:112px;height:auto}
 .foot__row .num{font-size:14px}
 .foot__base{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
@@ -246,6 +250,7 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
   .hero__facts li:nth-child(3){padding-left:0;border-left:0}
   .hero__facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
   .creds{grid-template-columns:minmax(0,1fr)}
+  .creds__head{flex-direction:row;align-items:center;justify-content:space-between}
 }
 @media (max-width:900px){
   .hero{max-height:none;height:auto;min-height:100svh;padding-top:92px}
@@ -302,7 +307,9 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
   .creds__list > div{grid-template-columns:minmax(0,1fr);gap:6px}
   .faq__grid{grid-template-columns:minmax(0,1fr)}
   .contact__offices,.form__row{grid-template-columns:minmax(0,1fr)}
-  .foot__seal{flex-basis:100%}
+  .foot__seal{flex-basis:auto}
+  .foot__sba{margin-right:0}
+  .sba{width:120px}
   .foot__seal img{width:96px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -311,4 +318,11 @@ h1{font:900 clamp(44px,min(8.4vw,13.4vh),150px)/.88 var(--display);text-transfor
   .js .ln > span,.js [data-rv],.js .hero__row{opacity:1;transform:none}
   .js .founder__pic img{filter:none}
   .js .w{color:#fff}
+}
+@media (min-width:901px) and (max-height:800px){
+  .jobs__side{padding-top:92px;padding-bottom:28px}
+  .jobs__item h3{font-size:clamp(19px,1.8vw,26px)}
+  .jobs__item h3 button{padding:10px 0}
+  .jobs__body ul{gap:4px;padding-bottom:12px}
+  .jobs__list{margin-top:14px}
 }
