@@ -51,7 +51,15 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    // Always upload through a 2D canvas of a known size. Handing the <img> straight to WebGL lets the browser pick
+    // which decode to use (Safari can hand over a reduced one for large photos), and older phones cap texture size.
+    var cap = window.innerWidth < 900 ? 2048 : 2560;
+    var max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048, cap);
+    var k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
     return tex;
   }
   function sizeCanvas(gl, canvas, cap) {
@@ -186,8 +194,10 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; loop(); }).observe(hero);
     }
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; hero.classList.add('nogl'); setLit(true); });
-    if (still.complete && still.naturalWidth) upload(); else still.addEventListener('load', upload);
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; canvas.classList.remove('on'); hero.classList.add('nogl'); setLit(true); });
+    // Wait for the full decode, not just the download, before the photo goes to the GPU.
+    var whenDecoded = function () { if (still.decode) still.decode().then(upload, upload); else upload(); };
+    if (still.complete && still.naturalWidth) whenDecoded(); else still.addEventListener('load', whenDecoded);
     return true;
   }
 
@@ -214,6 +224,7 @@
   var dialNote = document.getElementById('dialNote');
   if (dialFill) dialFill.style.setProperty('--fill', reduce ? '1' : '0');
   if (dialNum && finePointer && navigator.clipboard) {
+    dialNote.textContent = 'Click to copy the number.';
     dialNum.addEventListener('click', function (e) {
       e.preventDefault();
       navigator.clipboard.writeText('845-893-5512').then(function () {
@@ -328,7 +339,8 @@
     };
     J.loop = loop;
     shots.forEach(function (img, i) {
-      if (img.complete && img.naturalWidth) loaded(i); else img.addEventListener('load', function () { loaded(i); });
+      var ready = function () { if (img.decode) img.decode().then(function () { loaded(i); }, function () { loaded(i); }); else loaded(i); };
+      if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready);
     });
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); J.ready = false; canvas.classList.remove('on'); });
     document.addEventListener('visibilitychange', loop);
